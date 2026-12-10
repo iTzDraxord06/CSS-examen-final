@@ -1,0 +1,270 @@
+$primary: royalblue;
+$secondary: navy;
+$danger: crimson;
+$body-bg: aliceblue;
+$body-color: midnightblue;
+$font-family-base: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+:root {
+  --bs-primary: #{$primary};
+  --bs-secondary: #{$secondary};
+  --bs-danger: #{$danger};
+  --bs-body-bg: #{$body-bg};
+  --bs-body-color: #{$body-color};
+  --bs-body-font-family: #{$font-family-base};
+}
+
+@mixin efecto-hover($escala: 1.03, $sombra: royalblue) {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: scale($escala);
+    box-shadow: 0 12px 28px rgba($sombra, 0.35) !important;
+  }
+}
+
+@keyframes pulsoBoton {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes deslizarToast {
+  0% {
+    opacity: 0;
+    transform: translateX(120%);
+  }
+  15% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  80% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(120%);
+    visibility: hidden;
+  }
+}
+
+@keyframes skeletonBrillo {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes revelarImagen {
+  0% {
+    opacity: 0;
+  }
+  65% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+body {
+  background-color: $body-bg;
+  color: $body-color;
+  font-family: $font-family-base;
+}
+
+.cabeza {
+  background-color: $secondary;
+  z-index: 1030;
+
+  a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: skyblue;
+    }
+  }
+
+  .buscador {
+    width: 100%;
+
+    input {
+      border: 2px solid $primary;
+    }
+  }
+
+  .carrito-btn {
+    border-color: white;
+    color: white;
+
+    &:hover {
+      background-color: $primary;
+      border-color: $primary;
+    }
+
+    .contador {
+      background-color: $danger;
+      color: white;
+    }
+  }
+}
+
+.Cuerpo {
+  .layout-mobile-first {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .columna-filtros {
+    width: 100%;
+    order: 1;
+  }
+
+  .columna-productos {
+    width: 100%;
+    order: 2;
+  }
+
+  .filtros {
+    background-color: white;
+    border-left: 4px solid $primary;
+
+    h5 {
+      color: $secondary;
+    }
+  }
+
+  .carta {
+    background-color: white;
+    @include efecto-hover(1.03, $primary);
+
+    .contenedor-skeleton {
+      width: 100%;
+      height: 180px;
+      border-radius: 6px;
+      overflow: hidden;
+      background: linear-gradient(90deg, lavender 25%, ghostwhite 50%, lightgray 75%);
+      background-size: 200% 100%;
+      animation: skeletonBrillo 1.5s infinite linear;
+    }
+
+    .img-producto {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 6px;
+      animation: revelarImagen 1.8s ease-out forwards;
+    }
+
+    .badge-stock-alto {
+      background-color: forestgreen;
+      color: white;
+      z-index: 2;
+    }
+
+    .badge-stock-bajo {
+      background-color: darkorange;
+      color: white;
+      z-index: 2;
+    }
+
+    .barra-stock-alto {
+      background-color: forestgreen;
+    }
+
+    .barra-stock-bajo {
+      background-color: darkorange;
+    }
+
+    .precio {
+      color: $secondary;
+    }
+
+    .btn-carrito {
+      background-color: $primary;
+      border-color: $primary;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+
+      &:hover {
+        background-color: $secondary;
+        border-color: $secondary;
+        transform: scale(1.05);
+      }
+
+      &:active {
+        animation: pulsoBoton 0.3s ease;
+      }
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  .cabeza {
+    .buscador {
+      max-width: 450px;
+    }
+  }
+
+  .Cuerpo {
+    .layout-mobile-first {
+      flex-direction: row;
+    }
+
+    .columna-filtros {
+      width: 25%;
+
+      .filtros {
+        position: sticky;
+        top: 80px;
+      }
+    }
+
+    .columna-productos {
+      width: 75%;
+    }
+  }
+}
+
+@media (min-width: 992px) {
+  .Cuerpo {
+    .columna-filtros {
+      width: 18%;
+    }
+
+    .columna-productos {
+      width: 82%;
+    }
+  }
+}
+
+.toast-personalizado {
+  background-color: white;
+  border-left: 5px solid forestgreen !important;
+  opacity: 0;
+  transform: translateX(120%);
+  pointer-events: none;
+
+  .toast-header {
+    background-color: $secondary;
+  }
+
+  .toast-body {
+    color: $body-color;
+  }
+}
+
+body:has(.btn-carrito:focus) .toast-personalizado {
+  animation: deslizarToast 3.5s ease-in-out forwards;
+}
